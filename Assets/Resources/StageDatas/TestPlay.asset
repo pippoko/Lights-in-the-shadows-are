@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49cab40ef6eb44a6ca83dc683821e369, type: 3}
+  m_Name: TestPlay
+  m_EditorClassIdentifier: 
+  stageID: 0-0
+  stageName: "\u30C6\u30B9\u30C8\u30D7\u30EC\u30A4"
+  description: "\u30B2\u30FC\u30E0\u306E\u5B9F\u884C\u90E8\u5206\u78BA\u8A8D\u306E\u305F\u3081\u306E\u30C6\u30B9\u30C8\u30D7\u30EC\u30A4\u30B7\u30FC\u30F3\u3002"
+  previewImage: {fileID: -8177868897556253452, guid: 27f61862c6e0f174cbb99a43211f52ef, type: 3}
+  clearedPreviewImage: {fileID: -8177868897556253452, guid: 27f61862c6e0f174cbb99a43211f52ef, type: 3}
+  hasDialogue: 0
+  hasResearch: 1
+  hasWriting: 1
+  sceneName: ResearchScene
+  isCleared: 0
