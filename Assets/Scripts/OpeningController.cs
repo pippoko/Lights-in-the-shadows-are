@@ -79,7 +79,8 @@ public class OpeningController : MonoBehaviour
 
     IEnumerator PlayOpeningSequence()
     {
-        blackPanel.gameObject.SetActive(true); ;
+        blackPanel.gameObject.SetActive(true);
+        BGMManager.Instance.StopBGM(0f);
 
         //注意事項の表示
         warningPanel.SetActive(true);
