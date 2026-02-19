@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2791.3 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: .83px;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-3 {
+        stroke: #000;
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        stroke: #fff;
+        stroke-width: 2px;
+      }
+
+      .cls-5 {
+        fill: #140000;
+        opacity: .5;
+      }
+
+      .cls-3 {
+        stroke-width: .48px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-5" x="1343.52" y="479.55" width="531" height="171.79"/>
+  <rect class="cls-2" x="1358.52" y="494.55" width="501" height="141.79"/>
+  <polygon class="cls-4" points="1854.52 615.81 1827.62 631.34 1827.62 600.28 1854.52 615.81"/>
+  <g>
+    <g>
+      <rect class="cls-4" x="2265.89" y="277.54" width="524.91" height="524.91"/>
+      <path d="M2790.3,278.04v523.91h-523.91V278.04h523.91M2791.3,277.04h-525.91v525.91h525.91V277.04h0Z"/>
+    </g>
+    <polygon points="2270.39 282.04 2270.39 320.39 2305.61 282.04 2270.39 282.04"/>
+    <polygon points="2786.3 282.04 2786.3 320.39 2751.09 282.04 2786.3 282.04"/>
+    <polygon points="2270.39 797.96 2270.39 759.61 2305.61 797.96 2270.39 797.96"/>
+    <polygon points="2786.3 797.96 2786.3 759.61 2751.09 797.96 2786.3 797.96"/>
+    <g>
+      <polyline class="cls-1" points="2482.98 464.61 2452.96 464.61 2452.96 494.63"/>
+      <polyline class="cls-1" points="2603.74 494.63 2603.74 464.61 2573.71 464.61"/>
+      <polyline class="cls-1" points="2452.96 585.37 2452.96 615.39 2482.98 615.39"/>
+      <polyline class="cls-1" points="2573.71 615.39 2603.74 615.39 2603.74 585.37"/>
+    </g>
+    <rect class="cls-3" x="2516.08" y="527.73" width="24.54" height="24.54" transform="translate(4698 -865.97) rotate(135)"/>
+  </g>
+</svg>

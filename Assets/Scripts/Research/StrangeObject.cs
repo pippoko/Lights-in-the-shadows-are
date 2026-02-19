@@ -20,86 +20,73 @@ public class StrangeObject : MonoBehaviour
     [Range(0.1f, 1f)]
     public float requiredCoverage = 0.5f;
 
-    private Collider cachesCollider;
-    private Bounds cachedBounds;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
-        cachesCollider = GetComponent<Collider>();
-        if(cachesCollider != null)
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null)
         {
-            cachedBounds = cachesCollider.bounds;
-            return;
+            Debug.LogError($"{gameObject.name}にSpriteRendererがありません。");
         }
-
-        Renderer renderer = GetComponent<Renderer>();
-        if(renderer != null)
-        {
-            cachedBounds = renderer.bounds;
-            return;
-        }
-
-        Debug.LogWarning(
-            $"[StrangeObject] '{gameObject.name}' に Collider / Renderer がありません。囲い判定ができません。"
-        
-        );
  
     }
 
-    //このアイテムが見つかったら
+    /// <summary>
+    /// SelectionBoc にどれだけ覆われているかを判定する
+    /// </summary>
+    public bool IsCoveredBy(Rect selectionScreenRect)
+    {
+        if(spriteRenderer == null) return false;
+
+        Bounds bounds = spriteRenderer.bounds;
+
+        Rect objectScreenRect = ConvertBoundsToScreenRect(bounds);
+
+        // 重なりrect
+        Rect overlap = GetOverlapRect(selectionScreenRect, objectScreenRect);
+        if (overlap.width <= 0 || overlap.height <= 0)
+            return false;
+
+        float overlapArea = overlap.width * overlap.height;
+        float objectArea = objectScreenRect.width * objectScreenRect.height;
+
+        float coverage = overlapArea / objectArea;
+
+        return coverage >= requiredCoverage;
+    }
+
+    Rect ConvertBoundsToScreenRect(Bounds bounds)
+    {
+        Vector3 min = Camera.main.WorldToScreenPoint(bounds.min);
+        Vector3 max = Camera.main.WorldToScreenPoint(bounds.max);
+
+        return new Rect(min.x, min.y, max.x - min.x, max.y - min.y);
+    }
+
+    Rect GetOverlapRect(Rect rectA, Rect rectB)
+    {
+        float xMin = Mathf.Max(rectA.xMin, rectB.xMin);
+        float xMax = Mathf.Min(rectA.xMax, rectB.xMax);
+        float yMin = Mathf.Max(rectA.yMin, rectB.yMin);
+        float yMax = Mathf.Min(rectA.yMax, rectB.yMax);
+
+        return new Rect(xMin, yMin, Mathf.Max(0, xMax - xMin), Mathf.Max(0, yMax - yMin));
+    }
+
+    // 正しく選択された時
     public void OnSelectedCorrctly()
     {
         isFound = true;
         GameManager.Instance.OnCorrectSelection(this);
+        Debug.Log($"{objectName}が発見されました！");
+        // ここでcsvファイルの読み込みやヒントの表示などを行う
+
+
     }
 
     public StrangeObjectData ToData()
     {
         return new StrangeObjectData(id, objectName, photoSprite);
-    }
-
-    public Rect GetScreenRect()
-    {
-        Vector3 min = Camera.main.WorldToScreenPoint(cachedBounds.min);
-        Vector3 max = Camera.main.WorldToScreenPoint(cachedBounds.max);
-
-        return new Rect(
-            min.x, 
-            min.y, 
-            max.x - min.x, 
-            max.y - min.y
-        );
-    }
-
-    // 指定された範囲(selectionRect)に対して、このオブジェクトがどれだけ覆われているかを判定する
-    public bool IsCoveredBy(Rect selectionRect)
-    {
-        Rect objRect = GetScreenRect();
-        Rect overlap = GetRectIntersection(selectionRect, objRect);
-
-        float overlapArea = overlap.width * overlap.height;
-        float objArea = objRect.width * objRect.height;
-
-        if(objArea <= 0f) return false;
-
-        float rate = overlapArea / objArea;
-        return rate >= requiredCoverage;
-    }
-
-    private Rect GetRectIntersection(Rect a, Rect b)
-    {
-        float xMin = Mathf.Max(a.xMin, b.xMin);
-        float yMin = Mathf.Max(a.yMin, b.yMin);
-        float xMax = Mathf.Min(a.xMax, b.xMax);
-        float yMax = Mathf.Min(a.yMax, b.yMax);
-
-        if (xMax >= xMin && yMax >= yMin)
-        {
-            return new Rect(xMin, yMin, xMax - xMin, yMax - yMin);
-        }
-        else
-        {
-            return new Rect(0, 0, 0, 0); // No intersection
-        }
     }
 }

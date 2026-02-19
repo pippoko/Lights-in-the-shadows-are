@@ -32,7 +32,7 @@ public static　class DialogueLoader
         {
             string[] cols = rows[i].Split(',');
 
-            if(cols.Length < 12) continue;
+            if(cols.Length < 18) continue;
 
             string name = ReplaceVariables(cols[0].Trim());
             string text = ReplaceVariables(cols[1].Trim());

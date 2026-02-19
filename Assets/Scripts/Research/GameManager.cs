@@ -4,13 +4,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     //探索可能数の上限　ユーザーデータからも変更できるようにする。
     public int remaingChances = 3;
-    public Text hintText;
+    public TMP_Text hintText;
 
     public Object nextSceneAsset;
     public string fallbackSceneName;
@@ -78,6 +79,9 @@ public class GameManager : MonoBehaviour
     //オブジェクトが選択されない
     public void OnWrongSelection()
     {
+        //いったん処理を無視。追々再設計。
+        return;
+
         remaingChances--;
         Debug.Log($"ミス！残り探索可能な回数は{remaingChances}回");
 
@@ -94,8 +98,11 @@ public class GameManager : MonoBehaviour
 
     void ShowHint()
     {
+        //いったん処理を無視。追々再設計。
+        return;
+
         var unfound = strangeObjects
-            .Where(obj => !obj.isFound)
+            .Where(obj => obj != null && !obj.isFound)
             .OrderBy(obj => obj.hintPriority)
             .ToList();
 
