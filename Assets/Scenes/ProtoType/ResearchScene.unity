@@ -1011,6 +1011,14 @@ PrefabInstance:
       propertyPath: isResearchMode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6515041434027728080, guid: 8808e149bce1643ccadb8923b41c3a31, type: 3}
+      propertyPath: progressTracker
+      value: 
+      objectReference: {fileID: 313567558}
+    - target: {fileID: 6515041434027728080, guid: 8808e149bce1643ccadb8923b41c3a31, type: 3}
+      propertyPath: photoDisplayController
+      value: 
+      objectReference: {fileID: 1704386059}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1864,6 +1872,7 @@ GameObject:
   - component: {fileID: 1720722510}
   - component: {fileID: 1720722512}
   - component: {fileID: 1720722511}
+  - component: {fileID: 1720722513}
   m_Layer: 5
   m_Name: SelectedBox
   m_TagString: Untagged
@@ -1903,14 +1912,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7028040306477912603, guid: a52142e0b8bd59c4d8ffe45f8e7979c7, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1928,6 +1937,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720722509}
   m_CullTransparentMesh: 1
+--- !u!114 &1720722513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720722509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1781509012
 GameObject:
   m_ObjectHideFlags: 0
