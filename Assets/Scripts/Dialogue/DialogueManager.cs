@@ -33,7 +33,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private GameObject continueIcon; //テキスト表示終了後の完了アイコン設定
 
     [Header("エフェクト系")]
-    private DialogueEffectController effectController;
+    private DialogueEffectController effectController => DialogueEffectController.Instance;
     public PhotoDisplayController photoDisplayController;
     public ProgressTracker progressTracker;
     private BGMManager bgmManager;
@@ -59,7 +59,6 @@ public class DialogueManager : MonoBehaviour
     void Awake()
     {
         // シングルトンインスタンスを取得
-        effectController = DialogueEffectController.Instance;
         bgmManager = BGMManager.Instance;
         seManager = SEManager.Instance;
         choiceManager = ChoiceManager.Instance; 
@@ -380,6 +379,8 @@ public class DialogueManager : MonoBehaviour
         {
             Debug.Log("📣 Dialogue終了 Dialogue関連のアイテムを全てFalseにし、再び操作可能にする");
 
+            GameManager.Instance.SetInputEnabled(true);
+
             photoDisplayController.HidePhoto();
             characterDisplay.ClearAllCharacters();
             effectController.EndDialogueMode();
@@ -392,7 +393,6 @@ public class DialogueManager : MonoBehaviour
             nameText.gameObject.SetActive(false);
             autoButton.gameObject.SetActive(false);
 
-            GameManager.Instance.SetInputEnabled(true);
             DialogueEnded?.Invoke();
             if (!string.IsNullOrEmpty(currentObjectName))
             {
