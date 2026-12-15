@@ -104,7 +104,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   photoSprite: {fileID: 0}
   overlayPrefab: {fileID: 0}
-  imageSize: {x: 160, y: 120}
+  imageSize: {x: 320, y: 240}
+  photoID: 
   isAssigned: 0
 --- !u!114 &-4360280249450622438
 MonoBehaviour:

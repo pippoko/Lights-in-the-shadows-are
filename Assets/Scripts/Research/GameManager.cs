@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
     public string fallbackSceneName;
     public StrangeObject[] strangeObjects;
 
-    private bool inputEnabled = true;
+    [SerializeField] private bool inputEnabled = true;
 
     //エフェクト達
     public FlashEffect flashEffect;
